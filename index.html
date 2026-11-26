@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTU Study Hub</title>
+  <meta name="description" content="Past questions, online courses, free textbooks and a discussion board for MTU students.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hub-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="container hero">
+      <div>
+        <h1>One place for MTU students to study together.</h1>
+        <p class="lead">Past questions, online courses, free textbooks and a discussion board, all sorted so you can find what you need in a few clicks.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="past-questions.html">Browse past questions</a>
+          <a class="btn neo" href="discussion.html">Join the discussion</a>
+        </div>
+      </div>
+
+      <aside class="colleges glass" aria-labelledby="collegesTitle">
+        <h2 id="collegesTitle">Three colleges, one hub</h2>
+        <p>Everything here is organized around the way MTU is set up.</p>
+        <div class="college-row">
+          <span class="code">CBAS</span>
+          <p>College of Basic and Applied Science</p>
+        </div>
+        <div class="college-row">
+          <span class="code">CHMS</span>
+          <p>College of Humanities and Management Sciences</p>
+        </div>
+        <div class="college-row">
+          <span class="code">CAHS</span>
+          <p>College of Allied Health Sciences</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container section">
+      <h2>What you can do here</h2>
+      <div class="index glass">
+        <div class="index-row">
+          <h3>Find past questions</h3>
+          <p>Pick your level, college, department and program, and see the papers filed under them.</p>
+          <a class="go" href="past-questions.html">Browse past questions</a>
+        </div>
+        <div class="index-row">
+          <h3>Courses and books</h3>
+          <p>Online courses picked for each college, plus libraries of free textbooks. We share links only.</p>
+          <a class="go" href="courses.html">See courses and books</a>
+        </div>
+        <div class="index-row">
+          <h3>Learn online</h3>
+          <p>Sites for building skills outside class, from coding to health to better study habits.</p>
+          <a class="go" href="learn.html">Explore learning sites</a>
+        </div>
+        <div class="index-row">
+          <h3>Talk it through</h3>
+          <p>Ask questions, swap exam tips and find hackathons and events worth going to.</p>
+          <a class="go" href="discussion.html">Open the discussion</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="cta glass">
+        <div>
+          <h2>New here?</h2>
+          <p>Start with past questions for your department, then ask the discussion if something is missing.</p>
+        </div>
+        <a class="btn btn-primary" href="past-questions.html">Find my past questions</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn online | MTU Study Hub</title>
+  <meta name="description" content="Websites where you can learn new skills for free, from coding to health to study habits.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hub-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1>Learn online</h1>
+      <p class="lead">Websites where you can build skills outside class. Most are free to start.</p>
+    </section>
+
+    <section class="container section">
+      <div id="topicChips" class="chips" role="group" aria-label="Filter sites by topic"></div>
+      <div id="siteList" class="index glass" aria-live="polite"></div>
+    </section>
+
+    <section class="container section">
+      <div class="cta glass">
+        <div>
+          <h2>Found a site that works?</h2>
+          <p>Recommend it in the discussion so others can try it.</p>
+        </div>
+        <a class="btn btn-primary" href="discussion.html#online-courses">Recommend a site</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="common.js"></script>
+  <script src="resources.js"></script>
+</body>
+</html>

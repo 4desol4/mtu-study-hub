@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past questions | MTU Study Hub</title>
+  <meta name="description" content="Find past questions by level, college, department and program.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hub-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1>Past questions</h1>
+      <p class="lead">Choose your level, college, department and program, or just search for a course code.</p>
+      <div class="notice glass" role="note"><p>Past questions are being collected from the student librarian and will appear here as they are added. Entries marked Sample are examples only.</p></div>
+    </section>
+
+    <section class="container">
+      <form class="filters glass" id="filters" role="search" aria-label="Find past questions" onsubmit="return false">
+        <div>
+          <label for="fLevel">Level</label>
+          <select id="fLevel" class="neo-inset"></select>
+        </div>
+        <div>
+          <label for="fCollege">College</label>
+          <select id="fCollege" class="neo-inset"></select>
+        </div>
+        <div>
+          <label for="fDept">Department</label>
+          <select id="fDept" class="neo-inset" disabled></select>
+        </div>
+        <div>
+          <label for="fProgram">Program</label>
+          <select id="fProgram" class="neo-inset" disabled></select>
+        </div>
+        <div class="wide">
+          <label for="fSearch">Search by course code or title</label>
+          <input id="fSearch" class="neo-inset" type="search" placeholder="For example CSC 201" autocomplete="off">
+        </div>
+      </form>
+
+      <div class="result-head">
+        <h2 id="resultTitle">All past questions</h2>
+        <p id="resultCount" aria-live="polite"></p>
+      </div>
+      <div id="results" class="index glass"></div>
+    </section>
+
+    <section class="container section">
+      <div class="cta glass">
+        <div>
+          <h2>Have a past question to share?</h2>
+          <p>Uploads open once the back end is connected. Until then, send your file to the group's content team.</p>
+        </div>
+        <a class="btn btn-primary" href="discussion.html#past-questions">Ask in the discussion</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="past-questions.js"></script>
+</body>
+</html>

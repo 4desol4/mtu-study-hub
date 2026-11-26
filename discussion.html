@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discussion | MTU Study Hub</title>
+  <meta name="description" content="Talk about online courses, exams, past questions and events with your coursemates.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hub-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1>Ask a question, or answer one.</h1>
+      <p class="lead">Talk through courses, exams and past questions, and find events worth going to.</p>
+      <div class="notice glass" role="note"><p>Preview mode: posts are saved only in this browser for now. Once the group connects Firebase, everyone will see the same posts. Posts marked Sample are examples.</p></div>
+    </section>
+
+    <section class="container board">
+      <aside class="board-side">
+        <nav class="cats glass" aria-label="Discussion categories">
+          <h2>Categories</h2>
+          <ul id="catList"></ul>
+        </nav>
+        <div class="rules glass">
+          <h2>House rules</h2>
+          <ul>
+            <li>Be kind. Disagree with the idea, not the person.</li>
+            <li>Never share passwords, phone numbers or other private details.</li>
+            <li>Say what you have tried so people can help faster.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="board-main">
+        <div class="cat-head">
+          <h2 id="catTitle">All posts</h2>
+          <p id="catDesc"></p>
+        </div>
+
+        <details class="compose glass" id="compose">
+          <summary>Start a post</summary>
+          <form id="postForm" novalidate>
+            <div>
+              <label for="postCat">Category</label>
+              <select id="postCat" class="neo-inset"></select>
+            </div>
+            <div id="eventField" hidden>
+              <label for="postDate">Event date (optional)</label>
+              <input id="postDate" class="neo-inset" type="date">
+            </div>
+            <div class="full">
+              <label for="postTitle">Title</label>
+              <input id="postTitle" class="neo-inset" type="text" maxlength="120" placeholder="What do you want to talk about?" required>
+            </div>
+            <div class="full">
+              <label for="postBody">Details</label>
+              <textarea id="postBody" class="neo-inset" maxlength="1000" placeholder="Share what you know or what you have tried so far" required></textarea>
+            </div>
+            <div class="full">
+              <label for="postName">Your name (optional)</label>
+              <input id="postName" class="neo-inset" type="text" maxlength="30" placeholder="Leave blank to post as Anonymous">
+            </div>
+            <p id="formError" class="form-error full" role="alert"></p>
+            <div class="full"><button type="submit" class="btn btn-primary">Post</button></div>
+          </form>
+        </details>
+
+        <div class="toolbar glass">
+          <div>
+            <label for="filterText">Search posts</label>
+            <input id="filterText" class="neo-inset" type="search" placeholder="Search a title or keyword" autocomplete="off">
+          </div>
+          <div>
+            <label for="sortBy">Sort by</label>
+            <select id="sortBy" class="neo-inset">
+              <option value="new">Newest first</option>
+              <option value="helpful">Most helpful</option>
+              <option value="replies">Most replies</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="status" class="status" role="status"></p>
+        <div id="threads" class="threads"></div>
+        <div id="emptyState" class="empty-state glass" hidden>
+          <p>No posts here yet. Be the first to start one with the Start a post button.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="common.js"></script>
+  <script src="discussion.js"></script>
+</body>
+</html>

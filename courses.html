@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses and books | MTU Study Hub</title>
+  <meta name="description" content="Online courses picked for each MTU college, and libraries of free textbooks.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hub-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1>Courses and books</h1>
+      <p class="lead">Online courses picked for each college, and libraries of free textbooks you can read legally.</p>
+      <div class="notice glass" role="note"><p>We share links only. Please do not upload copies of paid textbooks.</p></div>
+    </section>
+
+    <section class="container section" id="courses">
+      <h2>Online courses</h2>
+      <div id="collegeChips" class="chips" role="group" aria-label="Filter courses by college"></div>
+      <div id="courseList" class="index glass" aria-live="polite"></div>
+    </section>
+
+    <section class="container section" id="textbooks">
+      <h2>Free textbook libraries</h2>
+      <div id="bookList" class="index glass"></div>
+    </section>
+
+    <section class="container section">
+      <div class="cta glass">
+        <div>
+          <h2>Know a course that helped you?</h2>
+          <p>Tell your coursemates about it in the discussion.</p>
+        </div>
+        <a class="btn btn-primary" href="discussion.html#online-courses">Share a course</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="common.js"></script>
+  <script src="resources.js"></script>
+</body>
+</html>
