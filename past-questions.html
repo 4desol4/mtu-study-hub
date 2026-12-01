@@ -26,7 +26,7 @@
     <section class="container page-head">
       <h1>Past questions</h1>
       <p class="lead">Choose your level, college, department and program, or just search for a course code.</p>
-      <div class="notice glass" role="note"><p>Past questions are being collected from the student librarian and will appear here as they are added. Entries marked Sample are examples only.</p></div>
+      <div class="notice glass" role="note"><p>Anyone can upload a paper using the form at the bottom of this page. A moderator checks each one before it appears. Entries marked Sample are examples only.</p></div>
     </section>
 
     <section class="container">
@@ -61,10 +61,57 @@
     </section>
 
     <section class="container section">
+      <details class="compose glass" id="uploadBox">
+        <summary>Have a past question to share? Upload it</summary>
+        <form id="uploadForm" novalidate>
+          <div>
+            <label for="uLevel">Level</label>
+            <select id="uLevel" class="neo-inset"></select>
+          </div>
+          <div>
+            <label for="uCollege">College</label>
+            <select id="uCollege" class="neo-inset"></select>
+          </div>
+          <div>
+            <label for="uDept">Department</label>
+            <select id="uDept" class="neo-inset" disabled></select>
+          </div>
+          <div>
+            <label for="uProgram">Program</label>
+            <select id="uProgram" class="neo-inset" disabled></select>
+          </div>
+          <div>
+            <label for="uCode">Course code</label>
+            <input id="uCode" class="neo-inset" type="text" maxlength="16" placeholder="For example CSC 201">
+          </div>
+          <div>
+            <label for="uTitle">Course title</label>
+            <input id="uTitle" class="neo-inset" type="text" maxlength="120" placeholder="For example Data Structures">
+          </div>
+          <div>
+            <label for="uSession">Session</label>
+            <input id="uSession" class="neo-inset" type="text" maxlength="9" inputmode="numeric" placeholder="For example 2023/2024">
+          </div>
+          <div>
+            <label for="uSemester">Semester</label>
+            <select id="uSemester" class="neo-inset"></select>
+          </div>
+          <div class="full">
+            <label for="uFile">PDF file</label>
+            <input id="uFile" class="neo-inset" type="file" accept="application/pdf,.pdf">
+          </div>
+          <p id="uploadMsg" class="form-error full" role="alert"></p>
+          <div class="full"><button type="submit" class="btn btn-primary">Send for review</button></div>
+        </form>
+      </details>
+      <p class="upload-note">A moderator checks every upload before it appears here. PDF files only, please.</p>
+    </section>
+
+    <section class="container section">
       <div class="cta glass">
         <div>
-          <h2>Have a past question to share?</h2>
-          <p>Uploads open once the back end is connected. Until then, send your file to the group's content team.</p>
+          <h2>Can't find the paper you need?</h2>
+          <p>Ask your coursemates for it in the discussion.</p>
         </div>
         <a class="btn btn-primary" href="discussion.html#past-questions">Ask in the discussion</a>
       </div>
@@ -72,8 +119,8 @@
   </main>
 
   <div id="siteFooter"></div>
-  <script src="data.js"></script>
   <script src="common.js"></script>
+  <script src="api.js"></script>
   <script src="past-questions.js"></script>
 </body>
 </html>
