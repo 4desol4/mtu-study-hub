@@ -401,3 +401,11 @@ select:disabled { opacity: 0.5; cursor: not-allowed; }
   .sky *, .neo { animation: none !important; transition: none !important; }
   .shooting, .clouds, .pollen { display: none !important; }
 }
+
+/* ==========================================================
+   Added when the back end was connected
+   ========================================================== */
+[hidden] { display: none !important; }   /* .btn sets display, which would otherwise show hidden buttons */
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.upload-note { margin: 0.9rem 0 0; color: var(--muted); font-size: 1rem; }
+.index-empty .btn { margin-left: 0.4rem; }
