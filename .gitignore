@@ -1,0 +1,8 @@
+# Never commit these
+*.db
+uploads/
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/

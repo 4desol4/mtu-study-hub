@@ -9,6 +9,10 @@
      POST /api/posts/{id}/replies           reply to a post
      PUT / DELETE /api/posts/{id}/helpful   mark / unmark "Helpful" (once per browser)
 
+   ACCOUNTS
+   If the student is logged in (auth.js), their display name is filled in for them, they can
+   Save a post, and a saved post opens at discussion.html#post-<id>.
+
    SECURITY NOTE
    Everything a user types is added to the page with textContent, never
    innerHTML. That stops people from injecting HTML or scripts (XSS) through
@@ -29,6 +33,7 @@
   var loadFailed = false;
   var retryAction = null;
   var posting = false;
+  var focusPostId = null;   // from a link like discussion.html#post-12 (used by the Saved page)
 
   function $(id) { return document.getElementById(id); }
   var catList = $('catList'), catTitle = $('catTitle'), catDesc = $('catDesc');
@@ -75,6 +80,17 @@
   statusEl.parentNode.insertBefore(retryBtn, statusEl.nextSibling);
 
   function say(msg) { statusEl.textContent = msg; }
+
+  /* The logged-in student's display name, or '' if nobody is logged in. */
+  function myName() {
+    var u = window.HubAuth ? HubAuth.cached() : null;
+    return u ? u.displayName : '';
+  }
+  function fillMyName() {
+    var input = $('postName');
+    if (!input.value || input.dataset.auto === '1') { input.value = myName(); input.dataset.auto = '1'; }
+  }
+  $('postName').addEventListener('input', function () { this.dataset.auto = '0'; });
 
   function fail(msg, retry) {
     loadFailed = true;
@@ -133,10 +149,35 @@
       matching = d.total;
       recovered();
       render();
+      if (focusPostId && !append) { showFocusedPost(); }
     }, function (err) {
       if (mine !== requestNo) { return; }
       moreBtn.disabled = false;
       fail(err.message, function () { loadPosts(append); });
+    });
+  }
+
+  /* Bring a saved post into view. If it is not in the list (older, or another category), fetch it. */
+  function showFocusedPost() {
+    var id = focusPostId;
+    focusPostId = null;
+    function reveal() {
+      var node = document.getElementById('post-' + id);
+      if (!node) { return; }
+      openThreads[id] = true;
+      render();
+      node = document.getElementById('post-' + id);
+      node.scrollIntoView({ block: 'start' });
+      node.setAttribute('tabindex', '-1');
+      node.focus({ preventScroll: true });
+    }
+    if (document.getElementById('post-' + id)) { reveal(); return; }
+    HubAPI.get('/api/posts/' + id).then(function (p) {
+      posts = [p].concat(posts.filter(function (x) { return x.id !== p.id; }));
+      render();
+      reveal();
+    }, function (err) {
+      say(err.status === 404 ? 'That post is no longer on the discussion board.' : err.message);
     });
   }
 
@@ -182,6 +223,7 @@
     });
     postCat.value = state.cat !== 'all' ? state.cat : 'general';
     toggleEventField();
+    fillMyName();
   }
 
   function toggleEventField() { eventField.hidden = postCat.value !== 'events'; }
@@ -211,6 +253,7 @@
       $('postTitle').value = '';
       $('postBody').value = '';
       postDate.value = '';
+      fillMyName();
       compose.open = false;
 
       filterText.value = ''; state.q = '';
@@ -228,6 +271,7 @@
   /* ---------- threads ---------- */
   function buildThread(p) {
     var art = el('article', 'thread glass');
+    art.id = 'post-' + p.id;
 
     var head = el('div', 'thread-head');
     var c = catById(p.cat);
@@ -245,21 +289,25 @@
 
     var actions = el('div', 'thread-actions');
 
+    // Problems with Helpful/Save show right under this post, not at the top of the page.
+    var actionMsg = el('p', 'form-error');
+    actionMsg.setAttribute('role', 'alert');
+
     var helpful = el('button', 'btn neo small', 'Helpful (' + p.helpful + ')');
     helpful.type = 'button';
     helpful.setAttribute('aria-pressed', p.likedByMe ? 'true' : 'false');
     helpful.addEventListener('click', function () {
       helpful.disabled = true;
+      actionMsg.textContent = '';
       var call = p.likedByMe ? HubAPI.del : HubAPI.put;
       call('/api/posts/' + p.id + '/helpful').then(function (r) {
         p.helpful = r.helpful;
         p.likedByMe = r.likedByMe;
-        say('');
-        render();
+        helpful.textContent = 'Helpful (' + p.helpful + ')';
+        helpful.setAttribute('aria-pressed', p.likedByMe ? 'true' : 'false');
       }, function (err) {
-        helpful.disabled = false;
-        say(err.message);
-      });
+        actionMsg.textContent = err.message;
+      }).then(function () { helpful.disabled = false; });
     });
     actions.appendChild(helpful);
 
@@ -269,7 +317,15 @@
     repliesBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     repliesBtn.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
     actions.appendChild(repliesBtn);
+    if (window.HubSaved) {
+      var snippet = p.body.length > 120 ? p.body.slice(0, 119) + '\u2026' : p.body;
+      actions.appendChild(HubSaved.button({
+        kind: 'post', id: p.id, title: p.title, subtitle: snippet + ' (by ' + p.author + ')',
+        url: 'discussion.html#post-' + p.id
+      }));
+    }
     art.appendChild(actions);
+    art.appendChild(actionMsg);
 
     var box = el('div', 'replies');
     box.hidden = !isOpen;
@@ -293,6 +349,7 @@
     var row = el('div', 'row');
     var nm = el('input', 'neo-inset');
     nm.type = 'text'; nm.maxLength = 30; nm.placeholder = 'Your name (optional)';
+    nm.value = myName();
     nm.setAttribute('aria-label', 'Your name (optional)');
     var send = el('button', 'btn btn-primary small', 'Reply');
     send.type = 'submit';
@@ -310,6 +367,7 @@
       HubAPI.post('/api/posts/' + p.id + '/replies', { body: text, author: nm.value.trim() })
         .then(function (r) {
           p.replies.push(r);
+          p.replyCount = p.replies.length;
           openThreads[p.id] = true;
           render();
         }, function (err) {
@@ -358,7 +416,9 @@
       applyCategories(d);
       loadFailed = false;
       var fromHash = location.hash.replace('#', '');
-      if (catById(fromHash)) { state.cat = fromHash; }
+      var postLink = /^post-(\d+)$/.exec(fromHash);
+      if (postLink) { focusPostId = Number(postLink[1]); }
+      else if (catById(fromHash)) { state.cat = fromHash; }
       say('');
       setupForm();
       renderCats();
@@ -368,5 +428,13 @@
     });
   }
 
+  /* The address changed without a reload (Back button, or a #post- link on this page). */
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace('#', ''), m = /^post-(\d+)$/.exec(h);
+    if (m) { focusPostId = Number(m[1]); showFocusedPost(); }
+    else if (catById(h) && h !== state.cat) { setCategory(h); }
+  });
+
+  if (window.HubAuth) { HubAuth.onChange(fillMyName); }
   start();
 })();

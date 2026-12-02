@@ -16,6 +16,7 @@
   var catalog = null;   // { levels, semesters, colleges } from the server
   var requestNo = 0;    // lets us ignore an old answer that arrives after a newer one
   var LIMIT = 500;
+  var MAX_UPLOAD_MB = 10;   // keep the same as MAX_UPLOAD_MB on the server
 
   function $(id) { return document.getElementById(id); }
   var fLevel = $('fLevel'), fCollege = $('fCollege'), fDept = $('fDept'), fProgram = $('fProgram'), fSearch = $('fSearch');
@@ -87,16 +88,27 @@
     body.appendChild(meta);
     r.appendChild(body);
 
+    var actions = el('div', 'row-actions');
     // Only real web links get a button. This blocks "javascript:" links even if one were ever stored.
-    if (p.url && /^https?:\/\//i.test(p.url)) {
+    var hasLink = p.url && /^https?:\/\//i.test(p.url);
+    if (hasLink) {
       var a = el('a', 'go', 'Open paper');
       a.href = p.url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      r.appendChild(a);
+      a.setAttribute('aria-label', 'Open ' + p.code + ' paper (opens in a new tab)');
+      actions.appendChild(a);
     } else {
-      r.appendChild(el('span', 'go tag quiet', 'File not added yet'));
+      actions.appendChild(el('span', 'go tag quiet', 'File not added yet'));
     }
+    if (window.HubSaved) {
+      actions.appendChild(HubSaved.button({
+        kind: 'pq', id: p.id, title: p.code + ' ' + p.title,
+        subtitle: [p.level + ' Level', p.department, p.session, p.semester + ' semester'].join(' \u00b7 '),
+        url: hasLink ? p.url : 'past-questions.html'
+      }));
+    }
+    r.appendChild(actions);
     return r;
   }
 
@@ -188,6 +200,8 @@
       if (!uSemester.value) { msg.textContent = 'Choose the semester.'; return; }
       if (!file) { msg.textContent = 'Choose the PDF file to upload.'; return; }
       if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { msg.textContent = 'Only PDF files can be uploaded.'; return; }
+      // Check the size BEFORE uploading, so nobody waits on slow Wi-Fi only to be told it is too big.
+      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { msg.textContent = 'That file is ' + (file.size / 1048576).toFixed(1) + ' MB. The limit is ' + MAX_UPLOAD_MB + ' MB. Try compressing the PDF first.'; return; }
 
       var fd = new FormData();
       fd.append('level', uLevel.value);
@@ -203,7 +217,7 @@
       sending = true;
       var submit = form.querySelector('button[type="submit"]');
       submit.disabled = true;
-      msg.textContent = 'Uploading...';
+      msg.textContent = 'Uploading... On slow Wi-Fi this can take a minute. Please keep this page open.';
 
       HubAPI.upload('/api/past-questions', fd).then(function () {
         form.reset();

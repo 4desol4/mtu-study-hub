@@ -21,7 +21,7 @@
     return n;
   }
 
-  function row(item, tags) {
+  function row(item, tags, kind) {
     var r = el('div', 'index-row');
     r.appendChild(el('h3', '', item.name));
 
@@ -32,6 +32,7 @@
     body.appendChild(meta);
     r.appendChild(body);
 
+    var actions = el('div', 'row-actions');
     // Only real web links get a button (blocks "javascript:" links).
     if (/^https?:\/\//i.test(item.url)) {
       var a = el('a', 'go', 'Visit site');
@@ -39,8 +40,13 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.setAttribute('aria-label', 'Visit ' + item.name + ' (opens in a new tab)');
-      r.appendChild(a);
+      actions.appendChild(a);
+      if (window.HubSaved && kind) {
+        // The web address is the id: these lists have no other unique number.
+        actions.appendChild(HubSaved.button({ kind: kind, id: item.url, title: item.name, subtitle: item.desc, url: item.url }));
+      }
     }
+    r.appendChild(actions);
     return r;
   }
 
@@ -100,7 +106,7 @@
       coursesOnly(HubAPI.get('/api/resources/courses', { college: id === 'all' ? '' : id }), function (d) {
         // The server already includes courses marked "All" when a college is chosen.
         paint(courseList, d.items.map(function (c) {
-          return row(c, [c.by, c.college === 'All' ? 'Any college' : c.college, c.cost]);
+          return row(c, [c.by, c.college === 'All' ? 'Any college' : c.college, c.cost], 'course');
         }), 'No courses listed for this college yet.');
       }, function (err) { paintError(courseList, err, function () { showCourses(id); }); });
     };
@@ -110,7 +116,7 @@
     var bookList = document.getElementById('bookList');
     var showBooks = function () {
       HubAPI.get('/api/resources/textbooks').then(function (d) {
-        paint(bookList, d.items.map(function (b) { return row(b, [b.by, b.cost]); }), '');
+        paint(bookList, d.items.map(function (b) { return row(b, [b.by, b.cost], 'book'); }), 'No textbook libraries listed yet.');
       }, function (err) { paintError(bookList, err, showBooks); });
     };
     showBooks();
@@ -123,7 +129,7 @@
     var sitesOnly = latestOnly();
     var showSites = function (id) {
       sitesOnly(HubAPI.get('/api/resources/sites', { topic: id === 'all' ? '' : id }), function (d) {
-        paint(siteList, d.items.map(function (s) { return row(s, [topicName[s.topic], s.cost]); }),
+        paint(siteList, d.items.map(function (s) { return row(s, [topicName[s.topic], s.cost], 'site'); }),
           'No sites listed for this topic yet.');
       }, function (err) { paintError(siteList, err, function () { showSites(id); }); });
     };

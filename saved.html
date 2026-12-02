@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved | MTU Study Hub</title>
+  <meta name="description" content="The past questions, courses, textbooks, learning sites and posts you saved.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hub-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1>Saved</h1>
+      <p class="lead">Everything you saved, sorted by type. Press Save on any past question, course, textbook, site or post to add it here.</p>
+      <noscript><div class="notice glass"><p>This page needs JavaScript turned on.</p></div></noscript>
+    </section>
+
+    <section class="container section">
+      <div id="savedTabs" class="chips" role="group" aria-label="Show saved items by type"></div>
+      <div id="savedList" class="index glass" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="auth.js"></script>
+  <script src="common.js"></script>
+  <script src="saved.js"></script>
+</body>
+</html>

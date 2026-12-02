@@ -2,6 +2,8 @@
    1. Builds the header and footer, so you edit the menu in ONE place (PAGES below)
    2. Dark / light theme toggle (remembers your choice)
    3. Animated sky: stars and shooting stars (dark), clouds and light specks (light)
+   4. The account button in the header ("Log in", or your initial and display name)
+      auth.js must load BEFORE this file so we know who is logged in.
 */
 (function () {
   'use strict';
@@ -14,7 +16,8 @@
     ['past-questions.html', 'Past questions'],
     ['courses.html', 'Courses and books'],
     ['learn.html', 'Learn online'],
-    ['discussion.html', 'Discussion']
+    ['discussion.html', 'Discussion'],
+    ['saved.html', 'Saved']
   ];
 
   var current = (location.pathname.split('/').pop() || 'index.html');
@@ -40,22 +43,67 @@
       '<div class="container header-inner">' +
         '<a class="brand" href="index.html">' + BOOK_ICON + '<span>MTU Study Hub</span></a>' +
         '<nav class="nav" aria-label="Main">' + links + '</nav>' +
-        '<button id="themeToggle" class="theme-toggle neo" type="button" aria-label="Switch to light mode" aria-pressed="true">' +
-          SUN_ICON + MOON_ICON +
-        '</button>' +
+        '<div class="header-tools">' +
+          '<a id="accountLink" class="account-chip neo" href="account.html"></a>' +
+          '<button id="themeToggle" class="theme-toggle neo" type="button" aria-label="Switch to light mode" aria-pressed="true">' +
+            SUN_ICON + MOON_ICON +
+          '</button>' +
+        '</div>' +
       '</div>';
     headerSlot.replaceWith(header);   // replaceWith keeps the header a direct child of <body>, so it can stick
+
+    // On phones the menu is one line you swipe sideways: make sure the current page is in view.
+    var nav = header.querySelector('.nav'), here = header.querySelector('.nav [aria-current="page"]');
+    if (nav && here && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
+    }
   }
+
+  /* A bar at the top when the device loses its connection, so a failed load makes sense. */
+  var offlineBar = document.createElement('div');
+  offlineBar.className = 'offline-bar';
+  offlineBar.setAttribute('role', 'status');
+  offlineBar.textContent = 'You are offline. Pages will load again when your connection comes back.';
+  function paintOnline() { offlineBar.hidden = navigator.onLine !== false; }
+  paintOnline();
+  document.body.insertBefore(offlineBar, document.body.firstChild);
+  window.addEventListener('online', paintOnline);
+  window.addEventListener('offline', paintOnline);
 
   var footerSlot = document.getElementById('siteFooter');
   if (footerSlot) {
     var footer = document.createElement('footer');
     footer.className = 'site-footer';
     footer.innerHTML =
-      '<div class="container"><span>MTU Study Hub</span>' +
-      '<span>Built by INS 401 Cyber Security Group 2, ' + new Date().getFullYear() + '</span></div>';
+      '<div class="container"><span>MTU Study Hub</span></div>';
     footerSlot.replaceWith(footer);
   }
+
+  /* ---------- 4. Account button ---------- */
+  var accountLink = document.getElementById('accountLink');
+  function paintAccount() {
+    if (!accountLink) { return; }
+    var user = window.HubAuth ? window.HubAuth.cached() : null;
+    accountLink.textContent = '';
+    if (current === 'account.html') { accountLink.setAttribute('aria-current', 'page'); }
+    if (user) {
+      var dot = document.createElement('span');
+      dot.className = 'avatar';
+      dot.setAttribute('aria-hidden', 'true');
+      dot.textContent = window.HubAuth.initial(user.displayName);
+      var nm = document.createElement('span');
+      nm.className = 'account-name';
+      nm.textContent = user.displayName;        // textContent: a name can never run as code
+      accountLink.appendChild(dot);
+      accountLink.appendChild(nm);
+      accountLink.setAttribute('aria-label', 'Your account: ' + user.displayName);
+    } else {
+      accountLink.textContent = 'Log in';
+      accountLink.setAttribute('aria-label', 'Log in or create an account');
+    }
+  }
+  paintAccount();
+  if (window.HubAuth) { window.HubAuth.onChange(paintAccount); }
 
   /* ---------- 2. Theme toggle ---------- */
   function applyTheme(theme) {

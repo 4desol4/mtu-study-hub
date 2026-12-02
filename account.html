@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account | MTU Study Hub</title>
+  <meta name="description" content="Log in or create an MTU Study Hub account to save past questions, courses and posts.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hub-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+
+  <main id="main">
+    <section class="container page-head" id="pageHead">
+      <h1 id="pageTitle">Your account</h1>
+      <p class="lead" id="pageLead">Log in to save past questions, courses, sites and posts in one place.</p>
+      <div class="notice glass" role="note" id="whyNotice" hidden><p>Log in or create an account first, then you can save it. You will come straight back to where you were.</p></div>
+      <noscript><div class="notice glass"><p>This page needs JavaScript turned on.</p></div></noscript>
+    </section>
+
+    <!-- Shown when nobody is logged in: welcome on the left, form card on the right -->
+    <section class="container auth-split" id="guestView" hidden>
+      <div class="auth-welcome">
+        <h1>Your study hub, saved in one place.</h1>
+        <ul class="auth-perks">
+          <li>Save past questions for your department</li>
+          <li>Keep the courses, textbooks and sites you like</li>
+          <li>Post and reply under your own display name</li>
+          <li>Your email and matric number stay private</li>
+        </ul>
+        <p class="auth-small" id="localNotice">Keep your account safe.</p>
+      </div>
+
+      <div class="auth-card glass">
+        <div class="auth-switch" id="authSwitch" data-mode="login" role="group" aria-label="Log in or sign up">
+          <button type="button" id="tabLogin" aria-pressed="true" aria-controls="loginForm">Log in</button>
+          <button type="button" id="tabSignup" aria-pressed="false" aria-controls="signupForm">Sign up</button>
+        </div>
+
+        <form id="loginForm" class="stack" novalidate>
+          <h2 class="auth-title">Welcome back</h2>
+          <div>
+            <label for="loginId">School email or matric number</label>
+            <input id="loginId" class="neo-inset" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="yourname@mtu.edu.ng">
+          </div>
+          <div>
+            <label for="loginPw">Password</label>
+            <div class="pw-row">
+              <input id="loginPw" class="neo-inset" type="password" autocomplete="current-password" maxlength="128">
+              <button type="button" class="btn neo small show-pw" data-for="loginPw" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <p id="loginMsg" class="form-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary auth-submit">Log in</button>
+          <p class="auth-alt">New here? <button type="button" class="link-btn" data-go="signup">Create an account</button></p>
+        </form>
+
+        <form id="signupForm" class="stack" novalidate hidden>
+          <h2 class="auth-title">Create your account</h2>
+          <div>
+            <label for="suEmail">School email</label>
+            <input id="suEmail" class="neo-inset" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="yourname@mtu.edu.ng">
+          </div>
+          <div>
+            <label for="suMatric">Matric number</label>
+            <input id="suMatric" class="neo-inset" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+            <p class="field-hint" id="matricHint"></p>
+          </div>
+          <div>
+            <label for="suName">Display name</label>
+            <input id="suName" class="neo-inset" type="text" autocomplete="nickname" maxlength="30" placeholder="">
+            <p class="field-hint">The name other students see.</p>
+          </div>
+          <div>
+            <label for="suPw">Password</label>
+            <div class="pw-row">
+              <input id="suPw" class="neo-inset" type="password" autocomplete="new-password" maxlength="128" placeholder="At least 8 characters">
+              <button type="button" class="btn neo small show-pw" data-for="suPw" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div>
+            <label for="suPw2">Confirm password</label>
+            <input id="suPw2" class="neo-inset" type="password" autocomplete="new-password" maxlength="128">
+          </div>
+          <p id="signupMsg" class="form-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary auth-submit">Create account</button>
+          <p class="auth-alt">Already have an account? <button type="button" class="link-btn" data-go="login">Log in</button></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Shown when someone is logged in -->
+    <section class="container auth-wrap" id="userView" hidden>
+      <div class="panel glass">
+        <div class="profile-head">
+          <span class="avatar big" id="profileInitial" aria-hidden="true"></span>
+          <div>
+            <h2 id="profileName"></h2>
+            <p class="field-hint">This is the name other students see.</p>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>School email</dt><dd id="profileEmail"></dd>
+          <dt>Matric number</dt><dd id="profileMatric"></dd>
+          <dt>Joined</dt><dd id="profileJoined"></dd>
+        </dl>
+        <p class="field-hint">Only you can see your email and matric number.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="saved.html">My saved items</a>
+          <button type="button" class="btn neo" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <form id="nameForm" class="panel glass stack" novalidate>
+          <h2>Change display name</h2>
+          <div>
+            <label for="newName">New display name</label>
+            <input id="newName" class="neo-inset" type="text" maxlength="30" autocomplete="nickname">
+          </div>
+          <p id="nameMsg" class="ok-msg" role="status"></p>
+          <div><button type="submit" class="btn neo">Save name</button></div>
+        </form>
+
+        <form id="pwForm" class="panel glass stack" novalidate>
+          <h2>Change password</h2>
+          <input type="text" autocomplete="username" id="pwUser" hidden>
+          <div>
+            <label for="oldPw">Current password</label>
+            <input id="oldPw" class="neo-inset" type="password" autocomplete="current-password" maxlength="128">
+          </div>
+          <div>
+            <label for="newPw">New password</label>
+            <input id="newPw" class="neo-inset" type="password" autocomplete="new-password" maxlength="128">
+          </div>
+          <div>
+            <label for="newPw2">Type the new password again</label>
+            <input id="newPw2" class="neo-inset" type="password" autocomplete="new-password" maxlength="128">
+          </div>
+          <p id="pwMsg" class="ok-msg" role="status"></p>
+          <div><button type="submit" class="btn neo">Change password</button></div>
+        </form>
+
+        <details class="panel glass danger">
+          <summary>Delete my account</summary>
+          <form id="deleteForm" class="stack" novalidate>
+            <p class="field-hint">This removes your account and all your saved items from this device. It cannot be undone. Posts you already made on the discussion board stay there.</p>
+            <div>
+              <label for="delPw">Type your password to confirm</label>
+              <input id="delPw" class="neo-inset" type="password" autocomplete="current-password" maxlength="128">
+            </div>
+            <p id="delMsg" class="form-error" role="alert"></p>
+            <div><button type="submit" class="btn neo">Delete my account</button></div>
+          </form>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="auth.js"></script>
+  <script src="common.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
