@@ -155,6 +155,7 @@ def test_frontend_mount_never_exposes_backend_files(tmp_path):
     (site / "backend" / "app").mkdir(parents=True)
     (site / "index.html").write_text("<h1>home</h1>")
     (site / "style.css").write_text("body{}")
+    (site / "study-illustration.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"></svg>')
     (site / "notes.txt").write_text("not a site file")
     (site / ".env").write_text("ADMIN_KEY=secret")
     (site / "backend" / ".env").write_text("ADMIN_KEY=secret")
@@ -167,6 +168,8 @@ def test_frontend_mount_never_exposes_backend_files(tmp_path):
         assert c.get("/").status_code == 200 and "home" in c.get("/").text
         assert c.get("/index.html").status_code == 200
         assert c.get("/style.css").status_code == 200
+        image = c.get("/study-illustration.svg")
+        assert image.status_code == 200 and image.headers["content-type"] == "image/svg+xml"
         for bad in ("/backend/.env", "/backend/studyhub.db", "/backend/app/main.py", "/.env",
                     "/notes.txt", "/backend/", "/backend", "/%2e%2e/etc/passwd", "/backend%2f.env",
                     "/..%2fbackend/.env"):

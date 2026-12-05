@@ -24,7 +24,8 @@
 
   <main id="main">
     <section class="container hero">
-      <div>
+      <div class="hero-copy">
+        <p class="eyebrow">A better way to study at MTU</p>
         <h1>One place for MTU students to study together.</h1>
         <p class="lead">Past questions, online courses, free textbooks and a discussion board, all sorted so you can find what you need in a few clicks.</p>
         <div class="btn-row">
@@ -33,57 +34,78 @@
         </div>
       </div>
 
-      <aside class="colleges glass" aria-labelledby="collegesTitle">
-        <h2 id="collegesTitle">Three colleges, one hub</h2>
-        <p>Everything here is organized around the way MTU is set up.</p>
-        <div class="college-row">
-          <span class="code">CBAS</span>
-          <p>College of Basic and Applied Science</p>
-        </div>
-        <div class="college-row">
-          <span class="code">CHMS</span>
-          <p>College of Humanities and Management Sciences</p>
-        </div>
-        <div class="college-row">
-          <span class="code">CAHS</span>
-          <p>College of Allied Health Sciences</p>
-        </div>
-      </aside>
-    </section>
-
-    <section class="container section">
-      <h2>What you can do here</h2>
-      <div class="index glass">
-        <div class="index-row">
-          <h3>Find past questions</h3>
-          <p>Pick your level, college, department and program, and see the papers filed under them.</p>
-          <a class="go" href="past-questions.html">Browse past questions</a>
-        </div>
-        <div class="index-row">
-          <h3>Courses and books</h3>
-          <p>Online courses picked for each college, plus libraries of free textbooks. We share links only.</p>
-          <a class="go" href="courses.html">See courses and books</a>
-        </div>
-        <div class="index-row">
-          <h3>Learn online</h3>
-          <p>Sites for building skills outside class, from coding to health to better study habits.</p>
-          <a class="go" href="learn.html">Explore learning sites</a>
-        </div>
-        <div class="index-row">
-          <h3>Talk it through</h3>
-          <p>Ask questions, swap exam tips and find hackathons and events worth going to.</p>
-          <a class="go" href="discussion.html">Open the discussion</a>
+      <div class="hero-visual">
+        <img src="study-illustration.svg" alt="" width="760" height="620" fetchpriority="high">
+        <div class="visual-caption glass">
+          <span class="caption-mark" aria-hidden="true">✦</span>
+          <span><strong>Your next study session starts here.</strong><small>Resources, questions and people in one place.</small></span>
         </div>
       </div>
     </section>
 
-    <section class="container section">
+    <section class="container section college-section" aria-labelledby="collegeHeading">
+      <p class="eyebrow">Made for MTU</p>
+      <h2 id="collegeHeading">One hub. Every college.</h2>
+      <p class="section-intro">Find study material organized around your department, program and level.</p>
+      <div class="college-grid">
+        <article class="college-card">
+          <span class="college-code">CBAS</span>
+          <h3>Basic &amp; Applied Science</h3>
+          <p>Explore resources for science, technology and computing programs.</p>
+        </article>
+        <article class="college-card">
+          <span class="college-code">CHMS</span>
+          <h3>Humanities &amp; Management Sciences</h3>
+          <p>Find course materials and connect with students across your college.</p>
+        </article>
+        <article class="college-card">
+          <span class="college-code">CAHS</span>
+          <h3>Allied Health Sciences</h3>
+          <p>Get ready for class with helpful learning links and past papers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section explore-section" aria-labelledby="exploreHeading">
+      <p class="eyebrow">Your study toolkit</p>
+      <h2 id="exploreHeading">Everything you need to move forward.</h2>
+      <p class="section-intro">Choose a starting point. The rest is easy to find.</p>
+      <div class="index index-cards">
+        <article class="index-row">
+          <span class="feature-number">01 / PRACTICE</span>
+          <h3>Find past questions</h3>
+          <p>Pick your level, college, department and program, and see the papers filed under them.</p>
+          <a class="go" href="past-questions.html">Browse past questions</a>
+        </article>
+        <article class="index-row">
+          <span class="feature-number">02 / STUDY</span>
+          <h3>Courses and books</h3>
+          <p>Online courses picked for each college, plus libraries of free textbooks. We share links only.</p>
+          <a class="go" href="courses.html">See courses and books</a>
+        </article>
+        <article class="index-row">
+          <span class="feature-number">03 / GROW</span>
+          <h3>Learn online</h3>
+          <p>Sites for building skills outside class, from coding to health to better study habits.</p>
+          <a class="go" href="learn.html">Explore learning sites</a>
+        </article>
+        <article class="index-row">
+          <span class="feature-number">04 / CONNECT</span>
+          <h3>Talk it through</h3>
+          <p>Ask questions, swap exam tips and find hackathons and events worth going to.</p>
+          <a class="go" href="discussion.html">Open the discussion</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section getting-started" aria-labelledby="startHeading">
       <div class="cta glass">
         <div>
-          <h2>New here?</h2>
-          <p>Start with past questions for your department, then ask the discussion if something is missing.</p>
+          <p class="eyebrow">Start in a few clicks</p>
+          <h2 id="startHeading">Make your next study session count.</h2>
+          <p>Find a paper, explore a new course or ask your community for help.</p>
         </div>
-        <a class="btn btn-primary" href="past-questions.html">Find my past questions</a>
+        <a class="btn btn-primary" href="past-questions.html">Find a past question</a>
       </div>
     </section>
   </main>
